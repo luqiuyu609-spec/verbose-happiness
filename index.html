@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="一个安静收藏生活照片的小角落。">
+  <title>留住片刻 — 私人照片集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="留住片刻首页">
+      <span class="mark" aria-hidden="true">◒</span>
+      <span>留住片刻</span>
+    </a>
+    <button class="add-button" id="addButton" type="button">
+      <span aria-hidden="true">＋</span> 添加照片
+    </button>
+    <input id="fileInput" type="file" accept="image/*" multiple hidden>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE PHOTO JOURNAL</p>
+      <div class="intro-row">
+        <div>
+          <h1 id="pageTitle">日常有光，<em>值得收藏。</em></h1>
+          <p class="subtitle">把生活里值得记住的瞬间，放在这里。</p>
+        </div>
+        <p class="photo-count" id="photoCount" aria-live="polite">0 张照片</p>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-label="我的照片">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">THE COLLECTION</span>
+          <h2>最近的片刻</h2>
+        </div>
+        <span class="sort-note">新照片会出现在最前面 <span aria-hidden="true">↗</span></span>
+      </div>
+
+      <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="点击或拖放照片到这里添加">
+        <div class="drop-icon" aria-hidden="true">＋</div>
+        <div>
+          <strong>把照片放在这里</strong>
+          <p>点击选择，或将照片拖放到此处</p>
+        </div>
+        <span class="drop-format">JPG · PNG · WEBP</span>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-art" aria-hidden="true">
+          <span class="sun"></span><span class="hill hill-back"></span><span class="hill hill-front"></span>
+          <span class="tiny-star">✳</span>
+        </div>
+        <p class="empty-title">你的故事，从第一张照片开始</p>
+        <p class="empty-copy">添加几张喜欢的照片，慢慢填满这个小小的相册。</p>
+        <button class="text-button" id="emptyAddButton" type="button">选择照片 <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>用心收集，慢慢回看。</span>
+    <span>照片只保存在你的浏览器里 <span aria-hidden="true">♡</span></span>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="照片预览">
+    <button class="lightbox-close" id="closeLightbox" type="button" aria-label="关闭预览">×</button>
+    <button class="lightbox-nav previous" id="previousPhoto" type="button" aria-label="上一张">‹</button>
+    <figure>
+      <img id="lightboxImage" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="nextPhoto" type="button" aria-label="下一张">›</button>
+    <button class="delete-button" id="deletePhoto" type="button">删除这张照片</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
